@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Employee</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+    <h1>Update Employee</h1>
+    <form id="updateForm">
+        <input type="number" id="id" placeholder="Employee ID" required>
+        <input type="text" id="name" placeholder="New Name" required>
+        <button type="submit">Update</button>
+    </form>
+    <div id="result"></div>
+    <script>
+        $(document).ready(function () {
+            $('#updateForm').submit(function (e) {
+                e.preventDefault();
+                $.ajax({
+                    url: '/api/employees/' + $('#id').val() + '/',
+                    type: 'PUT',
+                    contentType: 'application/json',
+                    data: JSON.stringify({ name: $('#name').val() }),
+                    success: function (data) {
+                        $('#result').text('Updated: ' + data.name);
+                    },
+                    error: function () {
+                        $('#result').text('Error updating employee');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

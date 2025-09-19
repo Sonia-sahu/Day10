@@ -1,0 +1,72 @@
+<!DOCTYPE html> 
+
+<html> 
+
+<head> 
+
+  <title>Add Employee</title> 
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> 
+
+</head> 
+
+<body> 
+
+  <h2>Add Employee</h2> 
+
+
+  <form id="empForm"> 
+    Name: <input type="text" id="name"><br><br> 
+    Email: <input type="email" id="email"><br><br> 
+    Department: <input type="text" id="department"><br><br> 
+    Salary: <input type="number" id="salary"><br><br> 
+    Join Date: <input type="date" id="join_date"><br><br> 
+    <button type="submit">Save</button> 
+  </form> 
+
+ 
+
+<script> 
+
+$("#empForm").submit(function(e){ 
+
+  e.preventDefault(); 
+
+
+  let emp = { 
+    name: $("#name").val(), 
+    email: $("#email").val(), 
+    department: $("#department").val(), 
+    salary: $("#salary").val(), 
+    join_date: $("#join_date").val() 
+  }; 
+
+ 
+
+  $.ajax({ 
+
+    url: "http://127.0.0.1:8000/api/employees/", 
+
+    method: "POST", 
+
+    contentType: "application/json", 
+
+    data: JSON.stringify(emp), 
+
+    success: function(){ 
+
+      alert("Employee added!"); 
+
+      window.location.href = "list.html"; 
+
+    } 
+
+  }); 
+
+}); 
+
+</script> 
+
+</body> 
+
+</html> 
